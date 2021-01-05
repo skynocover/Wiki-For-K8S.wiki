@@ -23,6 +23,10 @@ Kubernetes control plane is running at https://127.0.0.1:16443
 Metrics-server is running at https://127.0.0.1:16443/api/v1/namespaces/kube-system/services/https:metrics-server:/proxy
 ```
 
+> kubectl get all
+
+取得所有建立的物件
+
 ### get
 
 > kubectl get node

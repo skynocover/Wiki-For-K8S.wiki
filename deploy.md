@@ -1,0 +1,111 @@
+# deploy
+
+> kubectl create deployment kubernetes-bootcamp --image=gcr.io/google-samples/kubernetes-bootcamp:v1
+
+>  kubectl create -f ./my-deployment.yaml
+
+```
+建立
+```
+
+## yaml
+
+```yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      service: http-server
+  template:
+    metadata:
+      labels:
+        service: http-server
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.10.2
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+```
+
+> matchExpressions
+
+詳細的條件過濾
+
+https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+
+> kubectl get deployments
+
+```
+AME    READY   UP-TO-DATE   AVAILABLE   AGE
+nginx   3/3     3            3           74s
+```
+
+> kubectl get pods
+
+```
+NAME                     READY   STATUS    RESTARTS   AGE
+nginx-7f6b4f6485-nvnpv   1/1     Running   0          98s
+nginx-7f6b4f6485-6hmpk   1/1     Running   0          98s
+nginx-7f6b4f6485-jbqbq   1/1     Running   0          98s
+```
+
+> kubectl describe deploy nginx
+
+```
+查看詳細資料
+```
+
+> kubectl get rs
+
+```
+建立的Replication Set
+
+NAME               DESIRED   CURRENT   READY   AGE
+nginx-7f6b4f6485   3         3         3       20m
+```
+
+
+## 版本
+
+- 指定升級特定的版本
+
+```
+kubectl set image deploy/ <deployment-name> <pod-name>: <image-path>: <version>
+```
+
+- 編輯
+
+```
+kubectl edit deploy <deployment-name>
+```
+
+- 查詢升級狀況
+
+```
+kubectl rollout status deploy <deployment-name>
+```
+
+- 查詢升級歷史紀錄
+
+```
+kubectl rollout history deploy <deployment-name>
+```
+
+- 回滾到前一版
+
+```
+kubectl rollout undo deploy <deployment-name>
+```
+
+- 回滾到某版本
+
+```
+kubectl rollout undo deploy <deployment-name> --to-revision=n
+```
+
