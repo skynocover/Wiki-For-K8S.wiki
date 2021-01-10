@@ -49,9 +49,9 @@ nginx-svc    NodePort    10.152.183.242   <none>        80:30284/TCP   9d
 
 查看URL
 
-> minikube service my-pod-service --url
+> microk8s.kubectl get all --all-namespaces
 
 ```
-http://192.168.49.2:31710
+default       service/apiserver                   NodePort    10.152.183.44    <none>        80:31586/TCP             2m14s
 ```
 

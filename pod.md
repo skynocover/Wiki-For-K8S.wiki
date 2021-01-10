@@ -1,4 +1,6 @@
 
+> 官方建議使用 replication controller 或是 daemonSet建立pod
+
 依照yml建立pods
 > kubectl create -f kubernetes-demo.yaml
 
