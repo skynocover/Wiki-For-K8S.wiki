@@ -4,11 +4,14 @@
 
 >  kubectl create -f ./my-deployment.yaml
 
-```
-建立
-```
+## 建立
 
-## yaml
+- 目標pod
+- 監控目標的標籤(label)
+- 備份數量(replicas)
+
+
+- yaml
 
 ```yml
 apiVersion: apps/v1
@@ -19,11 +22,11 @@ spec:
   replicas: 3
   selector:
     matchLabels:
-      service: http-server
+      service: http-server # 選擇器的標籤
   template:
     metadata:
       labels:
-        service: http-server
+        service: http-server # 建立pod的標籤
     spec:
       containers:
       - name: nginx

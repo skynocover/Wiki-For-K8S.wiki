@@ -52,6 +52,10 @@ kubernetes   ClusterIP   10.152.183.1     <none>        443/TCP        47h
 nginx-svc    NodePort    10.152.183.242   <none>        80:30284/TCP   47h
 ```
 
+> kubectl api-versions
+
+取得當前用的api版本
+
 ### 部署
 > kubectl apply -f pod.yml
 

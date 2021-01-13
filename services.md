@@ -25,17 +25,20 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: hello-service
+  name: hello-service # 全域唯一
 spec:
   type: NodePort # or LoadBalancer
   ports:
-  - port: 3000 #外部port
+  - port: 3000 #service提供的port
     nodePort: 30390  # 未指定會隨機 只有3000~32767
     protocol: TCP
     targetPort: 3000 #內部port
-  selector:
+  selector: #選擇對應pod的標籤
     app: my-deployment
 ```
+
+- type NodePort 表示開啟nodeport外網存取模式
+- node port 表示透過這個來存取
 
 查看service
 
@@ -46,6 +49,9 @@ NAME         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
 kubernetes   ClusterIP   10.152.183.1     <none>        443/TCP        9d
 nginx-svc    NodePort    10.152.183.242   <none>        80:30284/TCP   9d
 ```
+
+- 可以看到clusterIP
+- 其他pod可以透過這個ip存取服務
 
 查看URL
 
