@@ -33,12 +33,15 @@ spec:
     nodePort: 30390  # 未指定會隨機 只有3000~32767
     protocol: TCP
     targetPort: 3000 #內部port
+  - port: 3001
+    name: service-port
   selector: #選擇對應pod的標籤
     app: my-deployment
 ```
-
+- targetPort 未指定會跟port相同
 - type NodePort 表示開啟nodeport外網存取模式
 - node port 表示透過這個來存取
+- type 改成LoadBalancer會自動建立對應的loadbalancer
 
 查看service
 

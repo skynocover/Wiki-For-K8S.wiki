@@ -1,10 +1,14 @@
 # volume
 
+> 生命週期與Pod相同但是與Container無關
+
 四種類型
 - emptyDir
 - hostPath
 - Cloud Storage
 - NFS (Network FileSystem)
+
+
 
 ## emptyDir
 

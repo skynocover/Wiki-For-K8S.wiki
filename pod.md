@@ -1,4 +1,11 @@
 
+pod具有根容器(pause)  
+- 與業務內容無關且不易死亡的容器狀態代表容器組的狀態  
+- pod內所有容器共用ip及檔案
+- 一個pod內的容器可以輕易地與另外一個容器通訊
+
+## create
+
 > 官方建議使用 replication controller 或是 daemonSet建立pod
 
 依照yml建立pods
@@ -66,6 +73,13 @@ apiVersion: v1
    containers:
      - name: kubernetes-demo-container
        image: hcwxd/kubernetes-demo
+       resources:
+         requests:
+           memory: "64Mi"
+           cpu: "250m"
+         limits:
+          memory: "128Mi"
+          cpu: "500m"
        ports:
          - containerPort: 3000
 ```
@@ -89,5 +103,17 @@ apiVersion: v1
   - name 名稱
   - image 使用的鏡像
   - ports 允許外部資源存取
+  - resources 定義配額限定
+  
+> resources
+
+必須同時設定requests及limits
+- requests 表資源最小申請量,系統必須滿足需求
+- limits 表資源最大允許量,若容器試圖超過則會被k8s消除並重啟
+
+> cpu: m
+
+- cpu最小切割單位為1/1000
+- 250m表示使用0.25個CPU
 
 

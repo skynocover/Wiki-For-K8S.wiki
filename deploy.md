@@ -1,5 +1,12 @@
 # deploy
 
+> 內部使用replica set來實現目的
+
+- 可以確認目前部署進度
+- 更新deploy來建立新的pod
+- 可以回復版本
+- 
+
 > kubectl create deployment kubernetes-bootcamp --image=gcr.io/google-samples/kubernetes-bootcamp:v1
 
 >  kubectl create -f ./my-deployment.yaml
@@ -49,6 +56,8 @@ AME    READY   UP-TO-DATE   AVAILABLE   AGE
 nginx   3/3     3            3           74s
 ```
 
+- UP-TO-DATE 表示輪流升級的過程中已完成的數量
+
 > kubectl get pods
 
 ```
@@ -67,7 +76,7 @@ nginx-7f6b4f6485-jbqbq   1/1     Running   0          98s
 > kubectl get rs
 
 ```
-建立的Replication Set
+建立的Replication Set 可以查看控制器目前的狀態
 
 NAME               DESIRED   CURRENT   READY   AGE
 nginx-7f6b4f6485   3         3         3       20m

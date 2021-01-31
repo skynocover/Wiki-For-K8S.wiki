@@ -52,6 +52,17 @@ kubernetes   ClusterIP   10.152.183.1     <none>        443/TCP        47h
 nginx-svc    NodePort    10.152.183.242   <none>        80:30284/TCP   47h
 ```
 
+> kubectl get endpoints
+
+```
+NAME         ENDPOINTS                         AGE
+kubernetes   10.140.0.2:16443                  35d
+mysql        10.1.77.39:3306                   20d
+myweb        10.1.77.28:8080,10.1.77.38:8080   19d
+```
+
+endpoint 表示每個pod的ip加上內部container的port
+
 > kubectl api-versions
 
 取得當前用的api版本
