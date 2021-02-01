@@ -60,6 +60,9 @@ spec:
 
 支援雲端硬碟
 
+- 需要先建立PD
+- GCE(GCP) 或 EBS(aws)
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -86,6 +89,7 @@ spec:
 
 ## NFS (Network FileSystem)
 
+- 需要先在系統中建立一個NFS Server
 - nfs-example.yaml 
 
 ```yaml

@@ -36,6 +36,39 @@ kube-node-lease   Active   14d
 default           Active   14d
 newspace          Active   8s
 ```
+- yaml
+
+```yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: development
+```
+
+### 將pod放入namespace
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: busybox
+  namespace: development
+spec: 
+  containers:
+  - image: busybox
+    command:
+    - sleep
+    - "3600"
+  name: busybox
+```
+
+- 若不在default內,使用get無法顯示
+- 必須加上namespace參數
+```
+kubectl get pods --namespace=development
+```
+
+
 
 查看當前namepaces
 
