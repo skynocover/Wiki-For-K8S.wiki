@@ -5,11 +5,6 @@
 - 可以確認目前部署進度
 - 更新deploy來建立新的pod
 - 可以回復版本
-- 
-
-> kubectl create deployment kubernetes-bootcamp --image=gcr.io/google-samples/kubernetes-bootcamp:v1
-
->  kubectl create -f ./my-deployment.yaml
 
 ## 建立
 
@@ -17,6 +12,9 @@
 - 監控目標的標籤(label)
 - 備份數量(replicas)
 
+> kubectl create deployment kubernetes-bootcamp --image=gcr.io/google-samples/kubernetes-bootcamp:v1
+
+>  kubectl create -f ./my-deployment.yaml
 
 - yaml
 
@@ -43,9 +41,11 @@ spec:
         - containerPort: 80
 ```
 
-> matchExpressions
+## Info
 
-詳細的條件過濾
+> 詳細的條件過濾
+
+matchExpressions
 
 https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
 

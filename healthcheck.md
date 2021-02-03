@@ -33,8 +33,3 @@ spec:
           successThreshold: 1 # 成功次數表正常
           failureThreshold: 3 # 失敗重試次數
 ```
-
-
-
-
-

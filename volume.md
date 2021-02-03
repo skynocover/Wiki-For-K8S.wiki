@@ -8,8 +8,6 @@
 - Cloud Storage
 - NFS (Network FileSystem)
 
-
-
 ## emptyDir
 
 > Kubernetes 就會在這個 Pod 裏建立一個 emptyDir，該 Pod 中所有的 container 都可以讀寫 emptyDir 中的資料。當 Pod 從 Node 中被移除時，emptyDir 也會隨之消失

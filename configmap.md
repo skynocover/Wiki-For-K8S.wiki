@@ -22,6 +22,7 @@ Events:  <none>
 
 ### 使用conf檔
 
+- kubectl create configmap redis-config --from-file=redis.conf
 - my-redis.conf
 
 ```
@@ -38,7 +39,7 @@ appendfsync everysec
 save 600 10
 ```
 
-> kubectl create configmap redis-config --from-file=redis.conf
+## Info
 
 > kubectl get configmap
 ```
