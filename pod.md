@@ -20,6 +20,8 @@ NAME    READY   STATUS    RESTARTS   AGE
 nginx   1/1     Running   6          9d
 ```
 
+READY 表示裡面有幾個container
+
 > kubectl describe pod nginx 
 
 ```
@@ -65,24 +67,42 @@ pod "nginx-7f6b4f6485-nvnpv" deleted
 
 ```yml
 apiVersion: v1
- kind: Pod
- metadata:
-   name: kubernetes-demo-pod
-   labels:
-     app: demoApp
- spec:
-   containers:
-     - name: kubernetes-demo-container
-       image: hcwxd/kubernetes-demo
-       resources:
-         requests:
-           memory: "64Mi"
-           cpu: "250m"
-         limits:
+kind: Pod
+metadata:
+  name: kubernetes-demo-pod
+  namespace: string
+  labels:
+    app: demoApp
+  annotations: 
+    name: string
+spec:
+  containers:
+    - name: kubernetes-demo-container
+      image: hcwxd/kubernetes-demo
+      imagePullPolicy: [Always,Never,IfNotPresent]
+      command: [string]
+      args: [string]
+      workingDir: string
+      volumeMounts:
+      - name: string
+        mountPath: string
+        readOnly: boolean
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
           memory: "128Mi"
           cpu: "500m"
-       ports:
-         - containerPort: 3000
+      ports:
+      - name: string
+        containerPort: 3000
+        hostPort: int
+        protocol: string
+      env:
+      - name: string
+        value: string
+      
 ```
 
 ### kind
@@ -117,4 +137,26 @@ apiVersion: v1
 - cpu最小切割單位為1/1000
 - 250m表示使用0.25個CPU
 
+
+## volume
+
+[volume](volume)
+
+```yaml
+spec: 
+  contianers:
+  - name: tomcat
+    image: tomcat
+    volumeMounts:
+    - name: app-logs
+      mountPath: /usr/local/tomcat/logs
+  - name: busybox
+    image: busybox
+    volumeMounts:
+    - name: app-logs
+      mountPath: /logs
+  volumes:
+  - name: app-logs
+    emptyDir: {}
+```
 

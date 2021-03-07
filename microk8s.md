@@ -1,5 +1,8 @@
 # microk8s
 
+## install
+
+> https://microk8s.io/docs
 
 ## dashboard
 

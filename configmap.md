@@ -1,10 +1,31 @@
 # configmap
 
+- 容器內的環境變數
+- 啟動指令的啟動參數(需設定為環境變數)
+- 以Volume形式掛載為容器內的檔案或目錄
+
 ## 建立 
 
-### create
+- yaml
+- from literal
+- from file
 
-> kubectl create configmap mysql-host --from-literal=ip=127.0.0.1
+### yaml檔
+
+> kubectl create -f appvars.yml
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: appvars
+data:
+  applogLevel: info
+```
+
+### 逐條指定
+
+> kubectl create configmap mysql-host --from-literal=ip=127.0.0.1 --from-literal=env=dev
 
 ```
 Name:         mysql-host
@@ -81,6 +102,8 @@ Events:  <none>
 
 ## 實作
 
+### volumeMounts
+
 - nginx.conf
 
 ```nginx
@@ -144,15 +167,161 @@ spec:
 
 > minikube service apiserver --url
 
+### env
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-pod
+spec:
+  containers:
+  - name: test-pod
+  image: busybox
+  command: ["/bin/sh","-c","env | grep APP"]
+  env:
+  - name: APPLOGLEVEL
+    valueFrom:
+      configMapKeyRef:
+        name: cm-appvars
+        key: apploglevel
+  - name: APPDATADIR
+    valueFrom:
+      configMapKeyRef:
+        name: cm-appvars
+        key: appdatadir
+  restartPolicy: Never
+```
 
 
+## 在pod中使用
 
+- configMap
 
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cm-appvars
+data:
+  apploglevel: info
+  appdatadir: /var/data
+```
 
+### valueFrom
 
+-  Pod
 
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cm-test-pod
+spec: 
+  containers:
+  - name: cm-test
+  image: busybox
+  command: ["/bin/sh", "-c", "env | grep APP"]
+  env:
+  - name: APPLOGLEVEL # 指定環境變數名稱
+    valueFrom:        # configMape key
+      configMapKeyRef:
+        name: cm-appvars # 取自cm-appvars
+        key: apploglevel # key為apploglevel
+  - name: APPDATADIR
+    valueFrom:
+      configMapKeyRef:
+        name: cm-appvars
+        key: appdatadir
+  restartPolicy: Never
+```
 
+- result
 
+```
+APPDATADIR=/var/data
+APPLOGLEVEL=info
+```
 
+### envFrom
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cm-test-pod2
+spec: 
+  containers:
+  - name: cm-test
+    image: busybox
+    command: ["/bin/sh", "-c", "env | grep app"]
+    envFrom:
+    - configMapRef:
+       name: cm-appvars # 根據cm-appvars自動產生環境變數
+  restartPolicy: Never
+```
+
+- result
+
+```
+apploglevel=info
+appdatadir=/var/data
+```
+
+### 透過volumnMount來使用configMap
+
+- configMap
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: volconfig
+data:
+  key-server: |
+    <?xml version:'1.0>
+    <Server>
+    <.Server>
+  key-log: "adfasdf
+   adsfsadfsa"
+```
+
+- pod
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: volpod
+spec:
+  containers:
+  - name: volcontainer
+    image: kubeguide/tomcat-app:v1
+    ports:
+    - containerPort: 8080
+    volumeMounts:
+    - name: serverxml
+      mountPath: /configfiles
+  volumes:
+  - name: serverxml
+    configMap:
+      name: volconfig
+      items: ### 若不使用items 可以為每一個config都建立檔案
+        - key: key-server
+          path: server.xml
+        - key: key-log
+          path: log.xml   
+```
+
+- result
+
+```
+kubectl exec -it volpod -- bash
+
+root@volpod:/usr/local/tomcat# cat /configfiles/server.xml
+<?xml version:'1.0>
+<Server>
+<.Server>
+```
 
 
